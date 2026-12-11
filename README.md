@@ -40,4 +40,4 @@ Want something more fun? Try the 3D version: [London: Ghost Signal](https://raju
 
 ---
 
-[Rajul Gupta](https://github.com/rajul97) · rajulgupta97@gmail.com · [LinkedIn](https://linkedin.com/in/rajulgupta-cybersecurity/)
+[Rajul Gupta](https://github.com/rajul97) · rajul.gupta.security@gmail.com · [LinkedIn](https://linkedin.com/in/rajulgupta-cybersecurity/)
