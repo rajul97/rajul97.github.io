@@ -1,6 +1,6 @@
 # rajul97.github.io
 
-**Source of my personal portfolio site: [rajul97.github.io](https://rajul97.github.io/)**
+Source of my personal portfolio site: [rajul97.github.io](https://rajul97.github.io/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -13,11 +13,11 @@
 
 A single-page portfolio for SOC and security analyst roles in the UK. It covers:
 
-- **About:** background, from frontend developer to security analyst
-- **Projects:** Home SOC Lab (Wazuh + Splunk), ThreatIQ, firewall and hardening labs
-- **Experience:** security consultancy internships, frontend development, data work
-- **Certifications:** Cisco, Google, IBM, Docker and more
-- **Contact:** email, LinkedIn, GitHub
+- About: background, from frontend developer to security analyst
+- Projects: Home SOC Lab (Wazuh + Splunk), ThreatIQ, firewall and hardening labs
+- Experience: security consultancy internships, frontend development, data work
+- Certifications: Cisco, Google, IBM, Docker and more
+- Contact: email, LinkedIn, GitHub
 
 ## Design and build
 
@@ -36,8 +36,8 @@ python -m http.server 8000      # or just open index.html
 
 ## See also
 
-Want something more fun? Try the 3D version: **[London: Ghost Signal](https://rajul97.github.io/london-ghost-signal/)**.
+Want something more fun? Try the 3D version: [London: Ghost Signal](https://rajul97.github.io/london-ghost-signal/).
 
 ---
 
-**[Rajul Gupta](https://github.com/rajul97)** · rajulgupta97@gmail.com · [LinkedIn](https://linkedin.com/in/rajul-gupta-5b87a0188/)
+[Rajul Gupta](https://github.com/rajul97) · rajulgupta97@gmail.com · [LinkedIn](https://linkedin.com/in/rajul-gupta-5b87a0188/)
