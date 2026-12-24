@@ -27,7 +27,7 @@ tcp 198.51.100.20:49822 > 192.0.2.10:443 [SYN]
 if len(ports[src]) > PORT_SCAN_THRESHOLD:""".split("\n")
 
 def code_sheet():
-    """Tileable monochrome sheet of code, used by the portrait shader."""
+    """Tileable monochrome sheet of code, of code."""
     im = Image.new("L", (1024, 1024), 0); d = ImageDraw.Draw(im)
     for r in range(32):
         x = random.randint(-260, 0)
@@ -59,9 +59,9 @@ def screen(kind):
     return im
 
 os.makedirs(ROOT, exist_ok=True)
-sheet = code_sheet(); sheet.save(os.path.join(ROOT, "code.png"))
+
 atlas = Image.new("RGB", (1024, 640))
 for i, k in enumerate(["code", "queue", "chart", "map"]): atlas.paste(screen(k), ((i % 2) * 512, (i // 2) * 320))
 atlas.save(os.path.join(ROOT, "screens.png"))
 PUB = os.path.join(ROOT, "..", "..", "public")
-sheet.save(os.path.join(PUB, "portrait", "code.webp"), quality=60); atlas.save(os.path.join(PUB, "models", "screens.webp"), quality=80)
+atlas.save(os.path.join(PUB, "models", "screens.webp"), quality=80)

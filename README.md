@@ -1,20 +1,18 @@
-# Portfolio website
+# Rajul Gupta portfolio
 
-## Run it on your computer
-Install Node.js 22, open a terminal in this folder, then:
+A one-page site: who I am, three projects, certifications, experience and contact.
 
-    npm ci
-    npm run dev
-
-Open http://localhost:3000. `npm test` checks for private details and unsupported claims; `npm run build` writes the site to `out/`.
+## Run it
+Install Node.js 22, then `npm ci` and `npm run dev`. Open http://localhost:3000.
 
 ## Change the words
-Edit `src/content.ts`. The CV is `public/Rajul_Gupta_CV.pdf`: export it from the Word resume with the phone number removed, then run `npm test`.
+Edit `src/content.ts`. The CV is `public/Rajul_Gupta_CV.pdf`; keep the phone number out of it.
 
 ## Publish
-The `main` branch of `rajul97.github.io` holds the built site. Run `npm test` and `npm run build`, then copy `out/` there and keep the empty `.nojekyll` file. Earlier sites are on the `old-site` and `site-v2` branches.
+Run `npm test`, `npm run build` and `python3 tools/check.py`, then copy `out/` to the `main` branch and keep the empty `.nojekyll` file.
 
-## More
-`docs/` holds the story, design system, architecture, 3D pipeline, audio notes and testing report. `CLAUDE.md` and `.claude/skills/` guide Claude Code and Cursor.
+## 3D room
+Modelled and lit in Blender with `blender/scripts/world.py`, shown with Three.js. Visitors who prefer reduced motion get a still image.
 
-Hosting is free on GitHub Pages. Vercel Hobby also works with a static export but needs your own account.
+## Not tested
+Real phones, Safari, Firefox, Edge, screen readers and frame rate on real graphics hardware.

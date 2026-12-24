@@ -1,5 +1,0 @@
----
-description: Portfolio project rules
-alwaysApply: true
----
-Follow CLAUDE.md in the project root. Specialist skills are in .claude/skills, which Cursor also loads, so they are not copied.

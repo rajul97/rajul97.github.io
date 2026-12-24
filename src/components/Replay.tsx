@@ -5,11 +5,11 @@ import { can3D, Stage } from "@/lib/three";
 
 const Scene3D = dynamic(() => import("./Scene3D"), { ssr: false, loading: () => <p className="loading">Loading 3D view…</p> });
 const steps = [
-  ["Sign-in attempts", "One source tries a password against ten accounts. Nine fail. One works."],
-  ["The logs", "Each attempt becomes a sign-in record with a time, account, address and result code."],
-  ["The rule", "A query counts how many different accounts failed from the same address."],
-  ["The alert", "Nine failing accounts cross the threshold. The same address also has one success: user07."],
-  ["The verdict", "True positive. Escalate, reset user07's password, revoke its sessions and block the source."],
+  ["Attack", "Someone tries one password on ten accounts. Nine fail. One works."],
+  ["Logs", "Every attempt leaves a record: time, account, address and result."],
+  ["Rule", "A rule counts how many accounts failed from the same address."],
+  ["Alert", "Nine failures is too many, so an alert fires. user07 is the account that got in."],
+  ["Response", "Reset user07's password, sign it out everywhere and block the address."],
 ];
 
 function Diagram({ step }: { step: number }) {
@@ -39,7 +39,7 @@ export default function Replay() {
       <Stage on={on} className="replay-stage" fallback={<Diagram step={step} />}>{running => <div aria-hidden="true" className="fill"><Scene3D step={step} running={running} /></div>}</Stage>
       <figcaption>
         <div role="group" aria-label="Replay steps" className="actions">
-          {steps.map(([t], i) => <button key={t} type="button" className="chip" aria-pressed={i === step} data-sfx="timeline" onClick={() => setStep(i)}>{i + 1}. {t}</button>)}
+          {steps.map(([t], i) => <button key={t} type="button" className="chip" aria-pressed={i === step} onClick={() => setStep(i)}>{i + 1}. {t}</button>)}
         </div>
         <p role="status">{steps[step][1]}</p>
       </figcaption>
