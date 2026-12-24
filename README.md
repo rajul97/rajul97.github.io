@@ -12,13 +12,9 @@ Open http://localhost:3000. `npm test` checks for private details and unsupporte
 Edit `src/content.ts`. The CV is `public/Rajul_Gupta_CV.pdf`: export it from the Word resume with the phone number removed, then run `npm test`.
 
 ## Publish
-The `main` branch holds the built site. Run `npm test` and `npm run build`, then copy `out/` to `main`, keeping the empty `.nojekyll` file. The previous site is on the `old-site` branch.
+The `main` branch of `rajul97.github.io` holds the built site. Run `npm test` and `npm run build`, then copy `out/` there and keep the empty `.nojekyll` file. Earlier sites are on the `old-site` and `site-v2` branches.
 
-## Tested (Linux, headless Chromium, 24 December 2026)
-Production build; desktop 1280px and phone 375px layouts; no sideways scrolling; axe accessibility scan with no violations; reduced motion shows the flat diagram; query threshold; terminal treats input as text only; Sound panel starts with everything off and closes with Escape; no requests to other sites; no console errors.
+## More
+`docs/` holds the story, design system, architecture, 3D pipeline, audio notes and testing report. `CLAUDE.md` and `.claude/skills/` guide Claude Code and Cursor.
 
-## Not tested
-Real phones; Safari, Firefox and Edge; screen reader; whether the sound and voice are audible; frame rate on real hardware.
-
-## Differs from the plan
-shadcn/ui, Motion, Drei and a Blender model are not used: the 3D shapes and labels are built in code and CSS covers the rest. No sound-reactive visuals. TypeScript is version 5, not 7.
+Hosting is free on GitHub Pages. Vercel Hobby also works with a static export but needs your own account.

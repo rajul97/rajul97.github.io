@@ -1,13 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { certifications, profile, projects, skills } from "@/content";
+import { credentials, experience, profile, projects, skills } from "@/content";
 
 // A lookup table only. Nothing typed here is executed or sent anywhere.
 const commands: Record<string, () => string> = {
-  help: () => "Commands: help, projects, skills, certs, contact, clear",
+  help: () => "Commands: help, whoami, projects, skills, certs, experience, contact, clear",
+  whoami: () => `${profile.name}. ${profile.degree}. ${profile.availability}`,
+  experience: () => experience.map(e => `${e.when}: ${e.role}, ${e.org}`).join("\n"),
   projects: () => projects.map(p => `${p.title} (${p.status})`).join("\n"),
-  skills: () => Object.entries(skills).map(([k, v]) => `${k}: ${v.join(", ")}`).join("\n"),
-  certs: () => certifications.map(c => `${c.name}, ${c.by}`).join("\n"),
+  skills: () => skills.map(s => `${s.name} (${s.level})`).join("\n"),
+  certs: () => credentials.map(c => `${c.name}, ${c.by}`).join("\n"),
   contact: () => `${profile.email}\n${profile.linkedin}\n${profile.github}`,
 };
 

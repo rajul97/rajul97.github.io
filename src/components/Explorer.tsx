@@ -33,7 +33,7 @@ export default function Explorer() {
   return (
     <div className="panel">
       <div role="group" aria-label="Example queries" className="actions">
-        {titles.map((t, i) => <button key={t} type="button" className={`btn small ${i === q ? "primary" : ""}`} aria-pressed={i === q} onClick={() => setQ(i)}>{t}</button>)}
+        {titles.map((t, i) => <button key={t} type="button" className="chip" data-sfx="select" aria-pressed={i === q} onClick={() => setQ(i)}>{t}</button>)}
       </div>
       {(q === 1 || q === 2) && (
         <label className="slider">Accounts threshold: <strong>{threshold}</strong>
