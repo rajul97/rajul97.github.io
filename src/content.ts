@@ -61,7 +61,7 @@ export const experience = [
   { role: "Customer Assistant, part-time", org: "Tesco, London", when: "May 2026 to now" },
   { role: "Associate Security Consultant, internship", org: "Seth Champaran House", when: "Jul to Sep 2025", what: "Web security checks and hardening" },
   { role: "Associate Security Consultant, internship", org: "Diaas", when: "Apr to Jun 2025", what: "Identity and access management" },
-  { role: "Frontend Developer", org: "WebMobril Gaming Studioz, India", when: "Feb to Sep 2024", what: "React Native apps" },
+  { role: "Frontend Developer", org: "WebMobril Gaming Studioz, India", when: "Feb to Aug 2024", what: "React Native apps" },
   { role: "Data Associate", org: "Relay Human Cloud, India", when: "Jul to Dec 2023" },
 ];
 export const education = [
