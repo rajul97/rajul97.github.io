@@ -1,50 +1,72 @@
 // Every claim here needs evidence. Do not add numbers, skills or results without it.
 export const profile = {
   name: "Rajul Gupta",
-  headline: "I'm looking for my first SOC analyst job.",
-  line: "MSc Cybersecurity student in London, CompTIA Security+ certified. I build security labs and investigate what the logs show. Available from February 2027.",
+  role: "Junior SOC analyst",
+  line: "I build security labs, attack them, and check what the logs really show. MSc Cybersecurity student in London, CompTIA Security+ certified.",
   email: "rajul.gupta.security@gmail.com",
   linkedin: "https://linkedin.com/in/rajulgupta-cybersecurity/",
   github: "https://github.com/rajul97",
   cv: "/Rajul_Gupta_CV.pdf",
+  // Put a photo in public/ and its path here, for example "/rajul.webp". Nothing shows while this is empty.
+  photo: "/rajul.webp",
 };
 
-export const projects = [
-  {
-    title: "Fewer false alarms in Microsoft Sentinel",
-    status: "MSc project, in progress",
-    text: "Password spray rules can flood an analyst with alerts. I replay Microsoft's rule and tuned versions over the same sign-in logs from my own test tenant, to see what tuning removes and what it might hide.",
-    tools: "Microsoft Sentinel, KQL, Entra ID",
-  },
-  {
-    title: "Home SOC lab",
-    status: "Completed lab",
-    text: "I attacked practice machines from Kali Linux, sent the alerts from Wazuh to Splunk, wrote four detection rules and built a dashboard.",
-    tools: "Splunk, Wazuh, Kali Linux, MITRE ATT&CK",
-    link: "https://github.com/rajul97/home-soc-lab",
-    shot: { src: "/shots/splunk.webp", w: 1200, h: 445, alt: "Splunk dashboard built from Wazuh alerts" },
-  },
-  {
-    title: "Find it, fix it, check it again",
-    status: "Completed lab",
-    text: "I scanned three virtual machines, found that SSH accepted passwords, hardened Ubuntu and Windows 10, then scanned again to confirm the fix.",
-    tools: "Nmap, Ubuntu, Windows 10, VMware",
-    link: "https://github.com/rajul97/SecureLab-Lite-1",
-    shot: { src: "/shots/ssh.webp", w: 824, h: 612, alt: "Terminal showing SSH password login turned off" },
-  },
+export type Machine = "kali" | "target" | "wazuh" | "splunk" | "windows";
+export const machines: Record<Machine, string> = {
+  kali: "Kali Linux (attacker)",
+  target: "Metasploitable (practice target)",
+  wazuh: "Wazuh (alerts)",
+  splunk: "Splunk (search)",
+  windows: "Windows 11 (sends logs)",
+};
+
+export const labTools: { name: string; on: Machine[]; text: string }[] = [
+  { name: "Nmap", on: ["kali", "target"], text: "I scanned the target and listed its open services." },
+  { name: "Hydra", on: ["kali", "target"], text: "I guessed passwords. It found a weak SSH password. The FTP attempt found nothing." },
+  { name: "Metasploit", on: ["kali", "target"], text: "I used the vsftpd 2.3.4 backdoor and got a root shell on the target." },
+  { name: "SQLMap", on: ["kali", "target"], text: "I tested a practice web app for SQL injection. It listed seven databases." },
+  { name: "Wazuh", on: ["wazuh", "windows"], text: "It collects logs and raises alerts. My evidence shows only the Windows machine reporting, so I’m fixing the target’s link and retesting my rules." },
+  { name: "Splunk", on: ["wazuh", "splunk"], text: "Wazuh sends its alerts here. I built a five-panel dashboard to see types, levels, sources and common rules." },
+  { name: "Windows 11", on: ["windows", "wazuh"], text: "It runs the Wazuh agent. Its configuration checks were the alerts I first misread as a port scan." },
+];
+
+export const otherSkills = [
+  ["Cloud detection", "Microsoft Sentinel, KQL, Microsoft Entra ID sign-in logs"],
+  ["Network", "Check Point R81.20 firewall, Wireshark, TShark"],
+  ["Systems", "Ubuntu and Windows hardening, VMware, VirtualBox, Docker"],
+  ["Code", "Python, JavaScript, React Native, Git"],
+];
+
+export const attacks = [
+  ["Port scan", "Yes", "No"],
+  ["SSH password guessing", "Yes", "No"],
+  ["FTP password guessing", "No", "No"],
+  ["vsftpd backdoor", "Yes", "No"],
+  ["SQL injection", "Yes", "No"],
+];
+export const rules = [
+  ["SSH brute force", "Every single failed SSH login"],
+  ["Port scan", "A change in the host’s own listening ports"],
+  ["FTP brute force", "Events from a different FTP server"],
+  ["Root login", "Any user’s login session"],
+];
+
+export const smaller = [
+  { name: "ThreatIQ", url: "https://github.com/rajul97/ThreatIQ", text: "Looks up a suspicious address, file hash or log line and drafts a report with AI help. Python and Flask, in development." },
+  { name: "Network Traffic Analyzer", url: "https://github.com/rajul97/Network-Traffic-Analyzer", text: "Watches live traffic for port scans and SYN floods. Python and Scapy." },
+  { name: "MFA login", url: "https://github.com/rajul97/MFA", text: "One-time codes, backup codes and rate limiting. Python." },
 ];
 
 export const experience = [
-  { role: "Customer Assistant, part-time", org: "Tesco", when: "May to Oct 2026" },
+  { role: "Customer Assistant, part-time", org: "Tesco, London", when: "May to Oct 2026" },
   { role: "Associate Security Consultant, internship", org: "Seth Champaran House", when: "Jul to Sep 2025", what: "Web security checks and hardening" },
   { role: "Associate Security Consultant, internship", org: "Diaas", when: "Apr to Jun 2025", what: "Identity and access management" },
-  { role: "Frontend Developer", org: "WebMobril Gaming Studioz", when: "Feb to Sep 2024", what: "React Native apps" },
-  { role: "Data Associate", org: "Relay Human Cloud", when: "Jul to Dec 2023" },
+  { role: "Frontend Developer", org: "WebMobril Gaming Studioz, India", when: "Feb to Sep 2024", what: "React Native apps" },
+  { role: "Data Associate", org: "Relay Human Cloud, India", when: "Jul to Dec 2023" },
 ];
-
 export const education = [
-  { role: "MSc Cybersecurity and Digital Forensics", org: "University of Wales Trinity Saint David, London", when: "Feb 2026 to Feb 2027" },
-  { role: "B.Tech, Cloud Technology and Information Security", org: "Medi-Caps University, India", when: "2019 to 2023", what: "CGPA 7.9 out of 10" },
+  { role: "MSc Cybersecurity and Digital Forensics", org: "University of Wales Trinity Saint David, London", when: "Feb 2026 to 2027, expected" },
+  { role: "B.Tech Computer Science", org: "Medi-Caps University, India", when: "2019 to 2023", what: "Cloud Technology and Information Security, CGPA 7.9 out of 10" },
 ];
 
 const credly = (id: string) => `https://www.credly.com/badges/${id}/public_url`;
