@@ -25,7 +25,7 @@ export const labTools: { name: string; on: Machine[]; text: string }[] = [
   { name: "Hydra", on: ["kali", "target"], text: "I guessed passwords. It found a weak SSH password. The FTP attempt found nothing." },
   { name: "Metasploit", on: ["kali", "target"], text: "I used the vsftpd 2.3.4 backdoor and got a root shell on the target." },
   { name: "SQLMap", on: ["kali", "target"], text: "I tested a practice web app for SQL injection. It listed seven databases." },
-  { name: "Wazuh", on: ["wazuh", "windows"], text: "It collects logs and raises alerts. My evidence shows only the Windows machine reporting, so I’m fixing the target’s link and retesting my rules." },
+  { name: "Wazuh", on: ["wazuh", "windows"], text: "It collects logs and raises alerts. My evidence shows only the Windows machine reporting, so fixing the target’s link and retesting my rules comes next." },
   { name: "Splunk", on: ["wazuh", "splunk"], text: "Wazuh sends its alerts here. I built a five-panel dashboard to see types, levels, sources and common rules." },
   { name: "Windows 11", on: ["windows", "wazuh"], text: "It runs the Wazuh agent. Its configuration checks were the alerts I first misread as a port scan." },
 ];

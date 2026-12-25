@@ -26,10 +26,10 @@ const projects: { id: string; short: string; title: string; status: string; body
   {
     id: "soc-lab", short: "Home SOC lab", field: "pale",
     title: "I attacked my own lab, then found my detections were wrong",
-    status: "Home SOC lab, being retested",
+    status: "Home SOC lab, retest still to do",
     body: <>
       <p>I ran five attacks from Kali Linux against practice machines I own, and built a Splunk dashboard from the Wazuh alerts. My first write-up said Wazuh caught every attack.</p>
-      <p>When I went back through my evidence, it did not show that. My four rules also did not do what their names said. I corrected the write-up, and I’m now rebuilding and testing the rules.</p>
+      <p>When I went back through my evidence, it did not show that. My four rules also did not do what their names said. I corrected the write-up. Next, I’ll rebuild the lab and retest the rules.</p>
       <p><Out href="https://github.com/rajul97/home-soc-lab">Read the full correction</Out></p>
     </>,
     visual: <>
