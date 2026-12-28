@@ -25,16 +25,17 @@ const Jobs = ({ items }: { items: { role: string; org: string; when: string; wha
 const projects: { id: string; short: string; title: string; status: string; body: ReactNode; visual: ReactNode; field: string }[] = [
   {
     id: "splunk-soc", short: "Splunk detections", field: "mint",
-    title: "18 Splunk detections, each tested against a known attack",
-    status: "Splunk SOC lab, completed on simulated logs",
+    title: "My Splunk rules caught 11 of 20 malware recordings they had never seen",
+    status: "Splunk detection lab, tested on recorded attacks",
     body: <>
-      <p>This Splunk app looks for one full attack hidden in a day of office logs, from a guessed VPN password to stolen data and deleted backups. In Splunk, all 18 detections found their planted attack and raised no false alerts.</p>
-      <p>The logs come from a script written for this lab, so this does not predict results in a real company. The project also has Sigma rules, response playbooks and an incident report.</p>
-      <p><Out href="https://github.com/rajul97/splunk-siem-lab">See the rules, tests and report</Out></p>
+      <p>My 18 detections were perfect on logs I had generated myself. Then I ran them on recorded attacks and found real mistakes. An alert for password guessing, for example, pointed at nobody when Windows had not recorded an address.</p>
+      <p>I fixed the rules, locked them, then opened 20 malware recordings for the first time. They caught 11, with one false alert. The case page shows what fired, and why nine were missed.</p>
+      <p><Out href="/splunk-lab/">Open the case page</Out></p>
+      <p><Out href="https://github.com/rajul97/splunk-siem-lab">See the rules and tests</Out></p>
     </>,
     visual: <>
-      <figure><img src="/shots/splunk-overview.png" width={1440} height={1080} loading="lazy" alt="Splunk dashboard showing 18 findings, 5 of them critical, from 27,013 events, with the riskiest accounts and computers listed first" /><figcaption>The overview dashboard in Splunk. The account with the highest risk score comes first, so an analyst knows where to start.</figcaption></figure>
-      <Table caption="Two limits I raised because normal users set them off" head={["Detection", "Most a normal user did", "New limit"]} rows={tuning} />
+      <figure><img src="/shots/splunk-overview.png" width={1440} height={1390} loading="lazy" alt="Splunk dashboard showing 18 findings, 5 of them critical, from 27,013 events, with the riskiest accounts and computers listed first" /><figcaption>The overview dashboard in Splunk, on a simulated attack. The account with the highest risk score comes first, so an analyst knows where to start.</figcaption></figure>
+      <Table caption="Before and after I fixed the rules" head={["Recordings", "First version", "Improved version"]} rows={tuning} />
     </>,
   },
   {

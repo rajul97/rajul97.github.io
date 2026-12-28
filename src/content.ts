@@ -51,10 +51,10 @@ export const rules = [
   ["Root login", "Any user’s login session"],
 ];
 
-// From the README of splunk-siem-lab: the highest normal values over 200 generated days.
+// From docs/real_results.json in splunk-siem-lab.
 export const tuning = [
-  ["One account logging in to many computers", "5 servers in 15 minutes", "8 servers"],
-  ["Login after many failures", "11 failed logins in 30 minutes", "20 failures"],
+  ["20 malware recordings, never seen before", "9 caught, 4 false alerts", "11 caught, 1 false alert"],
+  ["33 attack recordings, used for tuning", "16 caught, 4 false alerts", "29 caught, 1 false alert"],
 ];
 
 export const smaller = [
