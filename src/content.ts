@@ -51,6 +51,12 @@ export const rules = [
   ["Root login", "Any user’s login session"],
 ];
 
+// From the README of splunk-siem-lab: the highest normal values over 200 generated days.
+export const tuning = [
+  ["One account logging in to many computers", "5 servers in 15 minutes", "8 servers"],
+  ["Login after many failures", "11 failed logins in 30 minutes", "20 failures"],
+];
+
 export const smaller = [
   { name: "ThreatIQ", url: "https://github.com/rajul97/ThreatIQ", text: "Looks up a suspicious address, file hash or log line and drafts a report with AI help. Python and Flask, in development." },
   { name: "Network Traffic Analyzer", url: "https://github.com/rajul97/Network-Traffic-Analyzer", text: "Watches live traffic for port scans and SYN floods. Python and Scapy." },

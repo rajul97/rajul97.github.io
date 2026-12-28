@@ -4,7 +4,7 @@ import Investigate from "@/components/Investigate";
 import { HeroLab } from "@/components/Lab";
 import Reveal from "@/components/Reveal";
 import Skills from "@/components/Skills";
-import { attacks, certifications, education, experience, otherSkills, profile, rules, smaller } from "@/content";
+import { attacks, certifications, education, experience, otherSkills, profile, rules, smaller, tuning } from "@/content";
 
 const Out = ({ href, children }: { href: string; children: ReactNode }) => <a className="out" href={href}>{children}<ArrowUpRight size={18} aria-hidden /></a>;
 
@@ -13,7 +13,7 @@ function Table({ caption, head, rows, strike }: { caption: string; head: string[
     <div className="table"><table>
       <caption>{caption}</caption>
       <thead><tr>{head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
-      <tbody>{rows.map(r => <tr key={r[0]}>{r.map((c, i) => i === 0 ? <th key={i} scope="row">{strike ? <s>{c}</s> : c}</th> : <td key={i} className={i === 2 ? "no" : undefined}>{c}</td>)}</tr>)}</tbody>
+      <tbody>{rows.map(r => <tr key={r[0]}>{r.map((c, i) => i === 0 ? <th key={i} scope="row">{strike ? <s>{c}</s> : c}</th> : <td key={i} className={i === 2 && c === "No" ? "no" : undefined}>{c}</td>)}</tr>)}</tbody>
     </table></div>
   );
 }
@@ -23,6 +23,20 @@ const Jobs = ({ items }: { items: { role: string; org: string; when: string; wha
 );
 
 const projects: { id: string; short: string; title: string; status: string; body: ReactNode; visual: ReactNode; field: string }[] = [
+  {
+    id: "splunk-soc", short: "Splunk detections", field: "mint",
+    title: "18 Splunk detections, each tested against a known attack",
+    status: "Splunk SOC lab, completed on simulated logs",
+    body: <>
+      <p>This Splunk app looks for one full attack hidden in a day of office logs, from a guessed VPN password to stolen data and deleted backups. In Splunk, all 18 detections found their planted attack and raised no false alerts.</p>
+      <p>The logs come from a script written for this lab, so this does not predict results in a real company. The project also has Sigma rules, response playbooks and an incident report.</p>
+      <p><Out href="https://github.com/rajul97/splunk-siem-lab">See the rules, tests and report</Out></p>
+    </>,
+    visual: <>
+      <figure><img src="/shots/splunk-overview.png" width={1440} height={1080} loading="lazy" alt="Splunk dashboard showing 18 findings, 5 of them critical, from 27,013 events, with the riskiest accounts and computers listed first" /><figcaption>The overview dashboard in Splunk. The account with the highest risk score comes first, so an analyst knows where to start.</figcaption></figure>
+      <Table caption="Two limits I raised because normal users set them off" head={["Detection", "Most a normal user did", "New limit"]} rows={tuning} />
+    </>,
+  },
   {
     id: "soc-lab", short: "Home SOC lab", field: "pale",
     title: "I attacked my own lab, then found my detections were wrong",
